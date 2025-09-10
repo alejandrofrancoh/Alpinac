@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor de Imagen con Zoom</title>
+    <style>
+        /* Estilos generales para el cuerpo de la página */
+        body {
+            background-color: rgb(20, 80, 201);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Contenedor principal de la imagen */
+        .image-container {
+            width: 80%; /* Ancho para pantallas grandes */
+            max-width: 600px; /* Ancho máximo */
+            border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            background-color: #ffffff;
+            cursor: pointer; /* Cambia el cursor para indicar que es clicable */
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Estilos para el modal de zoom (oculto por defecto) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s ease;
+        }
+
+        /* Clase para mostrar el modal */
+        .modal.open {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Botón de cierre del modal */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #ccc;
+        }
+
+        /* Contenedor de la imagen dentro del modal */
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="image-container" id="main-image-container">
+        <img src="Vaina alpina.jpeg" alt="Una vaina alpina">
+    </div>
+
+    <div id="image-modal" class="modal">
+        <span class="close-btn" id="close-modal">&times;</span>
+        <img class="modal-content" id="zoomed-image" src="" alt="">
+    </div>
+
+    <script>
+        // Obtener los elementos del DOM
+        const mainImageContainer = document.getElementById('main-image-container');
+        const mainImage = mainImageContainer.querySelector('img');
+        const modal = document.getElementById('image-modal');
+        const zoomedImage = document.getElementById('zoomed-image');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        // Función para abrir el modal con la imagen ampliada
+        function openModal() {
+            zoomedImage.src = mainImage.src;
+            zoomedImage.alt = mainImage.alt;
+            modal.classList.add('open');
+        }
+
+        // Función para cerrar el modal
+        function closeModal() {
+            modal.classList.remove('open');
+            zoomedImage.src = ''; // Limpia la fuente para liberar memoria
+        }
+
+        // Event listener para abrir el modal al hacer clic en el contenedor de la imagen
+        mainImageContainer.addEventListener('click', openModal);
+
+        // Event listener para cerrar el modal al hacer clic en el botón de cierre
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // Event listener para cerrar el modal al hacer clic fuera de la imagen
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Event listener para cerrar el modal al presionar la tecla 'Escape'
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
